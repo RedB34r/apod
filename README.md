@@ -8,7 +8,7 @@ While apod provides a flexible and scalable foundation for general security work
 
 ## Features
 * **Containerized:** Rootless container provided by podman.
-* **GUI Ready:** Forwards X11 and Wayland sockets to the container.
+* **GUI Ready:** Forwards X11 and Wayland sockets to the container. Plus you can access it via RDP on port 63389.
 * **Persistence:** Supports a shared host-to-container directory
 * **Prepared tools:** Includes a massive suite of security tools (Metasploit, Bloodhound, Ghidra, etc.) on a Kali Rolling base.
 * **Flexible:** easy to extend and customize the container and the wrapper script.
