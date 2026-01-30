@@ -1,0 +1,27 @@
+FROM docker.io/kalilinux/kali-rolling:latest
+
+#ARGs
+ARG PASSWORD="rootroot"
+ENV PASSWORD=${PASSWORD}
+
+# Software
+RUN apt update && apt install -y firefox-esr zaproxy seclists tmux vim radare2 gdb ghidra ffuf nikto nmap rdesktop metasploit-framework p7zip-full openssh-server xxd xsltproc mitmproxy wireshark tcpdump sudo hydra medusa binwalk iproute2 openvpn file bash-completion libreoffice python3-pwntools htop git wget curl proxychains tor g++-mingw-w64-i686 binutils-mingw-w64-x86-64 binutils-mingw-w64-i686 gcc-mingw-w64-i686 mingw-w64-i686-dev mingw-w64-common mingw-w64-tools mingw-w64-x86-64-dev openconnect windows-binaries ncat xfce4 xfce4-goodies xorg dbus-x11 x11-xserver-utils xrdp kali-desktop-xfce macchanger netexec iputils-ping evil-winrm smbclient mono-complete neo4j bloodhound hashcat python3-venv smbmap ldapscripts
+
+# Useful configs
+COPY tmux.conf /root/.tmux.conf
+COPY vimrc /root/.vimrc
+COPY bashrc /root/.bashrc
+
+# Firefox, ZAP
+COPY  mozilla /root/.mozilla
+COPY  ZAP /root/.ZAP
+COPY entry.sh /root/.entry.sh
+
+# Permissions
+RUN adduser root ssl-cert \
+    && echo 'startxfce4' >> /root/.xsession \
+    && echo "root:${PASSWORD}" | chpasswd
+
+# Startup
+WORKDIR /root/
+ENTRYPOINT ["/bin/bash", "/root/.entry.sh"]

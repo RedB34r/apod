@@ -1,0 +1,22 @@
+syntax on
+set mouse-=a
+
+set relativenumber
+set nu
+set nohlsearch
+set hidden
+set tabstop=4 softtabstop=4
+set shiftwidth=4
+set expandtab
+set noerrorbells
+set incsearch
+set scrolloff=4
+set list
+
+noremap <Up> <Nop>
+noremap <Down> <Nop>
+noremap <Left> <Nop>
+noremap <Right> <Nop>
+set listchars=tab:\ \ ,eol:$
+
+command W :execute ':silent w !sudo tee % > /dev/null' | :edit!
