@@ -22,7 +22,7 @@ While apod provides a flexible and scalable foundation for general security work
 ### 1. Clone the repository
 ```bash
 git clone https://github.com/RedB34r/apod
-cd apod
+cd apod/Container
 ```
 
 Feel free to change the confiugration of the container or the attached files (`vimrc`, `tmux.conf`).
